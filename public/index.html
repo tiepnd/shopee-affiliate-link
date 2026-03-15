@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo Link Affiliate Shopee</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tạo Link Affiliate Shopee</h1>
+      <p class="subtitle">Dán link sản phẩm &rarr; Nhận link affiliate &rarr; Chia sẻ &amp; kiếm hoa hồng</p>
+    </header>
+
+    <main>
+      <form id="affiliate-form" autocomplete="off">
+        <div class="form-group">
+          <label for="product-url">Link sản phẩm Shopee</label>
+          <input
+            type="url"
+            id="product-url"
+            placeholder="Dán link từ app (vn.shp.ee/...) hoặc link đầy đủ (shopee.vn/product/...)"
+            required
+          >
+          <span class="hint">Hỗ trợ cả link rút gọn từ app Shopee</span>
+        </div>
+
+        <div class="form-group">
+          <label for="sub-id">Sub ID <span class="optional">(tùy chọn)</span></label>
+          <input
+            type="text"
+            id="sub-id"
+            placeholder="vd: facebook, tiktok, campaign1..."
+          >
+          <span class="hint">Dùng để theo dõi nguồn traffic trong báo cáo Shopee</span>
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span class="btn-text">Tạo link affiliate</span>
+        </button>
+      </form>
+
+      <div id="result" class="result-box" hidden>
+        <div class="result-header">
+          <span class="result-icon">&#10003;</span>
+          <span>Link affiliate đã sẵn sàng!</span>
+        </div>
+        <div class="result-link-wrapper">
+          <input type="text" id="result-link" readonly>
+          <button type="button" id="copy-btn" title="Copy link">Copy</button>
+        </div>
+        <div class="result-meta">
+          <span>Link gốc đã xử lý:</span>
+          <a id="resolved-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+
+      <div id="error" class="error-box" hidden>
+        <span id="error-message"></span>
+      </div>
+
+      <div id="toast" class="toast" hidden>Đã copy link!</div>
+    </main>
+
+    <footer>
+      <p>Dán link &bull; Tạo affiliate &bull; Chia sẻ &bull; Nhận hoa hồng</p>
+    </footer>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
