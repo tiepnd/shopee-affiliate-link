@@ -3,7 +3,6 @@
   const productUrlInput = document.getElementById("product-url");
   const submitBtn = document.getElementById("submit-btn");
   const btnText = submitBtn.querySelector(".btn-text");
-  const btnLoading = submitBtn.querySelector(".btn-loading");
   const pasteBtn = document.getElementById("paste-btn");
 
   const resultBox = document.getElementById("result");
@@ -18,7 +17,6 @@
   function setLoading(loading) {
     submitBtn.disabled = loading;
     btnText.hidden = loading;
-    btnLoading.hidden = !loading;
   }
 
   function showResult(affiliateLink) {
