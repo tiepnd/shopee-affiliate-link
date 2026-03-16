@@ -1,14 +1,14 @@
 (() => {
   const form = document.getElementById("affiliate-form");
   const productUrlInput = document.getElementById("product-url");
-  const subIdInput = document.getElementById("sub-id");
   const submitBtn = document.getElementById("submit-btn");
   const btnText = submitBtn.querySelector(".btn-text");
+  const btnLoading = submitBtn.querySelector(".btn-loading");
+  const pasteBtn = document.getElementById("paste-btn");
 
   const resultBox = document.getElementById("result");
   const resultLinkInput = document.getElementById("result-link");
   const copyBtn = document.getElementById("copy-btn");
-  const resolvedUrlEl = document.getElementById("resolved-url");
 
   const errorBox = document.getElementById("error");
   const errorMessage = document.getElementById("error-message");
@@ -18,12 +18,11 @@
   function setLoading(loading) {
     submitBtn.disabled = loading;
     btnText.hidden = loading;
+    btnLoading.hidden = !loading;
   }
 
-  function showResult(affiliateLink, resolvedUrl) {
+  function showResult(affiliateLink) {
     resultLinkInput.value = affiliateLink;
-    resolvedUrlEl.href = resolvedUrl;
-    resolvedUrlEl.textContent = resolvedUrl;
     resultBox.hidden = false;
     errorBox.hidden = true;
     resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -40,7 +39,8 @@
     errorBox.hidden = true;
   }
 
-  function showToast() {
+  function showToast(msg) {
+    toast.textContent = msg || "Đã copy link!";
     toast.hidden = false;
     toast.classList.add("show");
     setTimeout(() => {
@@ -60,12 +60,23 @@
     }
   }
 
+  pasteBtn.addEventListener("click", async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        productUrlInput.value = text;
+        productUrlInput.focus();
+      }
+    } catch {
+      productUrlInput.focus();
+    }
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     hideAll();
 
     const url = productUrlInput.value.trim();
-    const subId = subIdInput.value.trim();
 
     if (!url) {
       showError("Vui lòng nhập link sản phẩm Shopee.");
@@ -83,17 +94,17 @@
       const res = await fetch("/.netlify/functions/create-affiliate-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, sub_id: subId || "" }),
+        body: JSON.stringify({ url, sub_id: "" }),
       });
 
       const data = await res.json();
 
       if (data.success) {
-        showResult(data.affiliate_link, data.resolved_url);
+        showResult(data.affiliate_link);
       } else {
         showError(data.error || "Có lỗi xảy ra. Vui lòng thử lại.");
       }
-    } catch (err) {
+    } catch {
       showError("Không thể kết nối server. Vui lòng thử lại sau.");
     } finally {
       setLoading(false);
@@ -106,11 +117,11 @@
 
     try {
       await navigator.clipboard.writeText(link);
-      showToast();
+      showToast("Đã copy link!");
     } catch {
       resultLinkInput.select();
       document.execCommand("copy");
-      showToast();
+      showToast("Đã copy link!");
     }
   });
 
